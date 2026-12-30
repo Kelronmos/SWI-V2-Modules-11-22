@@ -1,0 +1,12 @@
+52d6f15821f2faa4607ca6c0a77f0f05751c5eb3 | 2026-11-08T17:48:35+02:00 | Keletso Ronald Mosidila | Repair fail-closed evidence workflow and build pipeline
+db71253c77a624b8135c337ca412a46b37c72fa9 | 2026-10-29T22:50:52+02:00 | Keletso Ronald Mosidila | docs: align README with actual status and tree (no production/proven claims)
+19edf2c2fd9c32c1773a6c5a94747f7cb171863b | 2026-10-29T10:40:06+02:00 | Keletso Ronald Mosidila | test: OTP success must not grant replay_permission
+02700b6a9f74139ea57709e23ca66f5331d0836a | 2026-10-29T10:39:56+02:00 | Keletso Ronald Mosidila | security: OTP success is authentication, not replay authorization
+200d9dfac4197a2959fad7ef8f397b403e49d0e7 | 2026-10-29T10:01:37+02:00 | Keletso Ronald Mosidila | security: remove hardcoded SMTP password fallback
+d551c90c612e27399025e059dd0ccdc6a2e5c52c | 2026-08-18T23:22:59+02:00 | Keletso Ronald Mosidila | Add note about development suspension
+38caf874368d3dc6ef93e97d82a1aad20956e523 | 2026-07-09T10:50:00+02:00 | TRUSTS MOTION | Add files via upload
+c3b5364534c92141aa14424b0aa9e36e9caf8519 | 2026-07-09T07:41:25+02:00 | TRUSTS MOTION | docs: add initial repository documentation and configuration
+1bb5c63425f18cf01fa2ea5554de2527421194d9 | 2026-07-09T01:18:44+02:00 | Keletso Ronald Mosidila | Add files via upload
+ea5301d723e3ef7da6d993fb481f14fc61eb4d62 | 2026-07-09T01:18:01+02:00 | Keletso Ronald Mosidila | Add files via upload
+c6a4045f4dedabdf3274db0599b55d3f7004e012 | 2026-07-09T00:18:25+02:00 | Keletso Ronald Mosidila | Update README.md
+83c8b968b1f538efcae1d0fcef846509c1c3d183 | 2026-07-09T00:17:44+02:00 | Keletso Ronald Mosidila | Initial commit

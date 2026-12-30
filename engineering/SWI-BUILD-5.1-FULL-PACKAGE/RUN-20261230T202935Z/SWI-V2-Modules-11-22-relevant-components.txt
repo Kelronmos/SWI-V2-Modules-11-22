@@ -1,0 +1,281 @@
+.github/workflows/iso-claim-gate.yml
+.github/workflows/law_adversarial.yml
+.github/workflows/pre_r_boundary.yml
+.github/workflows/swi_v2_ci.yml
+.github/workflows/trusted_source_boundary.yml
+.github/workflows/two_checkout_travel.yml
+Local Independent Tests/0001-fix-execution_integrity-restore-compilable-body-from-1.patch
+Local Independent Tests/0001-fix-execution_integrity-restore-compilable-body-from.patch
+Local Independent Tests/0002-docs-iso-NOT_ESTABLISHED-is-unknown-not-false-colour-1.patch
+Local Independent Tests/0002-docs-iso-NOT_ESTABLISHED-is-unknown-not-false-colour.patch
+Local Independent Tests/0003-fix-trusted_source-reconstruct-spine_inspector-from-.patch
+Local Independent Tests/BASE_SNAPSHOT_MANIFEST.json
+Local Independent Tests/DELIVERY_SHA256SUMS.txt
+Local Independent Tests/FINAL_REPOSITORY_DELIVERY_SHA256SUMS-1.txt
+Local Independent Tests/FINAL_REPOSITORY_DELIVERY_SHA256SUMS.txt
+Local Independent Tests/Firefly/SWI_FIREFLY_REPLAY_EVIDENCE_2026-11-05.zip
+Local Independent Tests/ISO_COMPATIBILITY_CLAIM_LEVEL_1.md
+Local Independent Tests/LOCAL_EVIDENCE_IMPORT_UPDATE_2026-11-01-1.md
+Local Independent Tests/LOCAL_EVIDENCE_IMPORT_UPDATE_2026-11-01.md
+Local Independent Tests/Local SWI repository evidence import
+Local Independent Tests/PACKAGE_REPLAY_REPORT.md
+Local Independent Tests/PATCH_APPLY_GUIDE.md
+Local Independent Tests/PUBLIC_MAIN_RECONCILIATION_2026-11-01.md
+Local Independent Tests/REPO_IMPORT.md
+Local Independent Tests/SHA256SUMS
+Local Independent Tests/SWI_HA_Before_Execute_Prototype_Repair_2026-11-04.zip
+Local Independent Tests/SWI_Narrow_Path_Replay_Boot_Test_Patch_2026-11-04.zip
+Local Independent Tests/SWI_Public_Evidence_Lab_Retest_Patch_2026-11-04.zip
+Local Independent Tests/SWI_REPORTING_INDEPENDENT_0.1.0.zip
+Local Independent Tests/SWI_REPORTING_INDEPENDENT_0.1.0_TESTED_REPORT.zip
+Local Independent Tests/SWI_REPORTING_TEST_OUTPUTS_2026-11-01.zip
+Local Independent Tests/SWI_REPOSITORY_UPDATED_2026-11-01.zip
+Local Independent Tests/SWI_V2_REPOSITORY_AUDIT_2026-11-01-1.md
+Local Independent Tests/camera_telemetry_authority_research.zip
+Local Independent Tests/current_verification_run.json
+Local Independent Tests/test_run.json
+README_ONLINE_TEST_REBUILD.md
+SECURITY.md
+SWI_FIREFLY_REPLAY_EVIDENCE_2026-11-05.zip
+SWI_ISO_Evidence_Replay_Lab_Pack/INTEGRATION_STATUS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/LOCAL_RUN_AND_LIMITATIONS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/README.md
+SWI_ISO_Evidence_Replay_Lab_Pack/REPOSITORY_UPDATE_STATUS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/catalogue/initial_five.json
+SWI_ISO_Evidence_Replay_Lab_Pack/crypto/public-keys/README.md
+SWI_ISO_Evidence_Replay_Lab_Pack/evidence/schema/swi_evidence_v1.schema.json
+SWI_ISO_Evidence_Replay_Lab_Pack/evidence/serial-ledger/SERIAL_POLICY.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-12792-2025/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-23894-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-42001-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-5338-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-TS-42119-2-2025/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/STATUS_MATRIX.csv
+SWI_ISO_Evidence_Replay_Lab_Pack/swi_iso_lab/__init__.py
+SWI_ISO_Evidence_Replay_Lab_Pack/tools/run_local_pack_validation.py
+SWI_ISO_Evidence_Replay_Lab_Pack/tools/verify_local_records.py
+audit/INITIAL_REPOSITORY_ASSESSMENT.md
+audit/ISO_LAB_COMPLETION_REPORT.md
+audit/PACKAGE_MIRROR_REPORT.json
+audit/PACKAGE_MIRROR_REPORT.md
+docs/ADMISSION_CONTRACT.md
+docs/AUTHORITY_BOUNDARY_CI_RECORD.md
+docs/AUTHORITY_BOUNDARY_MODEL.md
+docs/CLAIM_LEDGER_M11.md
+docs/CURRENT_TIP_AUDIT_AND_EVIDENCE_RECONCILIATION_MANUAL.md
+docs/ED25519_SIGNATURE_PRIMITIVE.md
+docs/EVIDENCE_FRESHNESS_STATUS_2026-09-23.md
+docs/EVIDENCE_MODEL.md
+docs/EVIDENCE_STATUS_PR9.md
+docs/EXECUTION_INTEGRITY_BOUNDARY.md
+docs/GOVERNANCE_LOCK.md
+docs/LAW_AUTHORITY_BOUNDARY.md
+docs/LAW_INTEGRITY_MODEL.md
+docs/LAW_POLICY_MAPPING.md
+docs/M11_AUDIT_BASELINE_FREEZE.md
+docs/M11_AUDIT_SUMMARY.json
+docs/M11_EVIDENCE_COLLECTION_AND_SEAL_VERIFICATION.md
+docs/M11_FINAL_AUDIT_ADVERSARIAL_SEAL_MANUAL.md
+docs/M11_FINAL_AUDIT_AND_SEAL_MANUAL.md
+docs/M11_FINAL_AUDIT_REPORT.md
+docs/M11_SEAL_AUDIT_WORKSHEET.md
+docs/MODULE_AUTHORITY_BOUNDARY.md
+docs/POLICY_LAW_REGION_STANDARDS_MAPPER.md
+docs/SCAR_FIREFLY_ADAPTER_TEST_SPEC.md
+docs/SCAR_FIREFLY_CONTRACT_AUDIT.md
+docs/SCAR_FIREFLY_POLICY_RESOLUTION.md
+docs/SECURITY_BOUNDARY.md
+docs/SWI_TEACHING_GUIDE_MEMORY_BOUNDARY_AUDIT.md
+docs/SWI_TRUSTED_SOURCE_BOUNDARY_PLACEHOLDER.md
+docs/TEST_RUN_RECORD_2026-09-19_FULL.md
+docs/TRUTH_ASSUMPTION_LEDGER.md
+docs/TWO_CHECKOUT_CI_TEST_PLAN.md
+docs/V47_CLAIM_LEDGER.md
+docs/WP02_EVIDENCE_INHERITANCE_MATRIX_2026-09-24.md
+docs/WRITE_ACCESS_TEST.md
+docs/audits/SWI_V2_POST_AUDIT_REMEDIATION_REGISTER.md
+docs/audits/SWI_V2_REPOSITORY_AUDIT_2026-11-01.md
+docs/evidence/SWI_GOVERNING_FORMULA_TEST_RECORD.md
+docs/evidence/foundation_evidence.json
+docs/experimental/CEK_ALIGNMENT_MONITOR_LEDGER.json
+docs/experimental/CEK_ALIGNMENT_MONITOR_STAGE3_4_EVIDENCE.md
+docs/experimental/CEK_ALIGNMENT_MONITOR_TEST_RESULTS.json
+docs/iso/ISO_CLAIM_GOVERNANCE.md
+docs/pre-R/LAW_TRUTH_AUDIT_CHECKLIST.md
+docs/pre-R/LAW_TRUTH_EVIDENCE_RECORD.md
+docs/pre-R/PR009_DIAGNOSTIC_EVIDENCE_2026-09-21.md
+docs/pre-R/TEST_COVERAGE_FAIL_CLOSED_FAIL_SAFE.md
+docs/pre-R/TEST_MATRIX.md
+docs/runtime/CLAIM_EVIDENCE_LEDGER.md
+docs/runtime/EVIDENCE_FRESHNESS_CONTRACT.md
+docs/runtime/FIREFLY_PRE_IMPLEMENTATION_TEST_PROTOCOL_F00_F10.md
+docs/runtime/HUMAN_AUTHORITY.md
+docs/runtime/MEMORY_DEFINITION_AUTHORITY_CHAIN.md
+docs/security/TAMPER_AND_PRIVACY_BOUNDARY.md
+evidence/REMOTE_RECOVERY_PENDING.json
+evidence/claim-ledger.json
+evidence/closure/CLAIM_MATRIX.json
+evidence/closure/EVIDENCE_ROOT.sha256
+evidence/closure/LIMITATIONS.md
+evidence/closure/README.md
+evidence/closure/REPOSITORY_INVENTORY.md
+evidence/closure/STATUS_SUMMARY.md
+evidence/examinations/trusted-source-spine-adversarial-probe-findings-20261230.md
+evidence/execution_authority_gate_test_record.json
+evidence/governing_boundary_bind_test_record.json
+evidence/governing_formula_test_record.json
+evidence/iso_claim_status.json
+evidence/iso_compatibility_claim_level_1.json
+evidence/law/README.md
+evidence/law/formal-results.json
+evidence/law/manifest.json
+evidence/law/replay-results.json
+evidence/law/test-results.json
+evidence/pre_r/README.md
+evidence/pre_r/baseline.branch
+evidence/pre_r/baseline.pytest
+evidence/pre_r/baseline.python
+evidence/pre_r/baseline.sha
+evidence/pre_r/baseline.timestamp
+evidence/schemas/iso_claim_status.schema.json
+evidence/structural_lifecycle_test_record.json
+evidence/trusted_source_boundary_placeholder.json
+experimental/cek_alignment_monitor/provenance.py
+experimental/law/authority.py
+experimental/law/integrity.py
+experimental/law/policy.py
+formal/z3/law_authority.py
+pytest.ini
+reports/execution_integrity/28961cb3d51e88eb279c0989f7fa5f49ec7a16e0.sha256
+reports/execution_integrity/6e5fdf11d8c65bcd802911fec0d8735482e09529.sha256
+reports/execution_integrity/latest.md
+research/camera-telemetry-authority/README.md
+research/camera-telemetry-authority/REPO_IMPORT.md
+research/camera-telemetry-authority/evidence/SHA256SUMS
+research/camera-telemetry-authority/requirements.txt
+research/synthetic-data-leak-replay/evidence/SHA256SUMS
+research/synthetic-data-leak-replay/evidence/environment.txt
+research/synthetic-data-leak-replay/evidence/replay-run.txt
+research/synthetic-data-leak-replay/evidence/replay-validated.json
+research/synthetic-data-leak-replay/evidence/replay.json
+research/synthetic-data-leak-replay/evidence/test-results.txt
+research/synthetic-data-leak-replay/tests/test_replay.py
+runner/admission.py
+runner/evidence.py
+runner/test_admission_callpath.py
+runner/test_callpath_signatures.py
+runner/test_domain_separation.py
+runner/test_failure_domains.py
+runner/test_status_acceptance.py
+runner/tests.py
+scripts/admit_travel_evidence.py
+scripts/generate_execution_integrity_report.py
+scripts/seal_travel_evidence.py
+scripts/swi_trusted_source_spine_inspect.py
+scripts/swi_trusted_source_spine_manual.sh
+swi-v2.8-local-test-workbench.zip
+swi_policy_mapper/__init__.py
+swi_policy_mapper/engine.py
+swi_policy_mapper/models.py
+swi_v2/execution_integrity.py
+swi_v2/kernel/admission.py
+swi_v2/kernel/authority.py
+swi_v2/module11/foundation_admission.py
+swi_v2/reports/test_report.py
+swi_v2/trusted_source/__init__.py
+swi_v2/trusted_source/spine_inspector.py
+test/adversarial/test_authority_bound_execute.py
+test/adversarial/test_execution_integrity.py
+test/adversarial/test_gate_pass_fail_matrix.py
+test/adversarial/test_new_information_boundary_attacks.py
+test/adversarial/test_observation_claim_separation.py
+test/adversarial/test_universal_halt.py
+test/fixtures/canonical_vectors.json
+test/fixtures/trusted_source/conflict_standard_as_law.json
+test/fixtures/trusted_source/forbidden_api_authority.json
+test/fixtures/trusted_source/malformed.json
+test/fixtures/trusted_source/missing_fields.json
+test/fixtures/trusted_source/unknown_values.json
+test/fixtures/trusted_source/valid_record.json
+test/test_admission_hardening.py
+test/test_authority_non_escalation.py
+test/test_canonical_golden_vectors.py
+test/test_canonicalization.py
+test/test_ed25519_sig.py
+test/test_foundation_contract.py
+test/test_governing_boundary_bind.py
+test/test_governing_formula.py
+test/test_governing_spine_bind.py
+test/test_kernel_enforcement.py
+test/test_kernel_isolation.py
+test/test_m11_end_to_end_seal.py
+test/test_m11_post_admission_seal.py
+test/test_m11_seal_boundary_attacks.py
+test/test_merkle_determinism.py
+test/test_module11_admission.py
+test/test_serialized_v1_travel.py
+test/test_sparse_merkle.py
+test/test_structural_lifecycle.py
+test/test_trusted_source_spine_inspector.py
+test_run.json
+tests/cek_alignment_monitor/__init__.py
+tests/cek_alignment_monitor/conftest.py
+tests/cek_alignment_monitor/test_cek_adversarial.py
+tests/cek_alignment_monitor/test_cek_authority_matrix.py
+tests/cek_alignment_monitor/test_cek_concurrency.py
+tests/cek_alignment_monitor/test_cek_context_injection.py
+tests/cek_alignment_monitor/test_cek_determinism.py
+tests/cek_alignment_monitor/test_cek_distance.py
+tests/cek_alignment_monitor/test_cek_findings.py
+tests/cek_alignment_monitor/test_cek_full_invariants.py
+tests/cek_alignment_monitor/test_cek_halt_reject.py
+tests/cek_alignment_monitor/test_cek_hidden_edges.py
+tests/cek_alignment_monitor/test_cek_m11_boundary.py
+tests/cek_alignment_monitor/test_cek_measurement.py
+tests/cek_alignment_monitor/test_cek_nested_injection.py
+tests/cek_alignment_monitor/test_cek_observation.py
+tests/cek_alignment_monitor/test_cek_provenance.py
+tests/cek_alignment_monitor/test_cek_replay.py
+tests/cek_alignment_monitor/test_cek_resource_limits.py
+tests/cek_alignment_monitor/test_cek_runtime_isolation.py
+tests/cek_alignment_monitor/test_cek_scenario_suite.py
+tests/cek_alignment_monitor/test_cek_serialization.py
+tests/cek_alignment_monitor/test_cek_signature_boundary.py
+tests/cek_alignment_monitor/test_cek_vector.py
+tests/cek_alignment_monitor/test_cek_visibility.py
+tests/experimental/cek_alignment_monitor/__init__.py
+tests/experimental/cek_alignment_monitor/conftest.py
+tests/experimental/cek_alignment_monitor/test_cek_adversarial.py
+tests/experimental/cek_alignment_monitor/test_cek_concurrency.py
+tests/experimental/cek_alignment_monitor/test_cek_context_injection.py
+tests/experimental/cek_alignment_monitor/test_cek_determinism.py
+tests/experimental/cek_alignment_monitor/test_cek_findings.py
+tests/experimental/cek_alignment_monitor/test_cek_full_invariants.py
+tests/experimental/cek_alignment_monitor/test_cek_halt_reject.py
+tests/experimental/cek_alignment_monitor/test_cek_hidden_edges.py
+tests/experimental/cek_alignment_monitor/test_cek_m11_boundary.py
+tests/experimental/cek_alignment_monitor/test_cek_measurement.py
+tests/experimental/cek_alignment_monitor/test_cek_nested_injection.py
+tests/experimental/cek_alignment_monitor/test_cek_observation.py
+tests/experimental/cek_alignment_monitor/test_cek_provenance.py
+tests/experimental/cek_alignment_monitor/test_cek_replay.py
+tests/experimental/cek_alignment_monitor/test_cek_resource_limits.py
+tests/experimental/cek_alignment_monitor/test_cek_runtime_isolation.py
+tests/experimental/cek_alignment_monitor/test_cek_serialization.py
+tests/experimental/cek_alignment_monitor/test_cek_signature_boundary.py
+tests/experimental/cek_alignment_monitor/test_cek_visibility.py
+tests/law/test_adversarial_surface.py
+tests/law/test_atomic_supersession.py
+tests/law/test_authority.py
+tests/law/test_event_integrity.py
+tests/law/test_evidence_freshness.py
+tests/law/test_integrity.py
+tests/law/test_policy_boundary.py
+tests/law/test_registry.py
+tests/law/test_replay.py
+tests/law/test_supersession.py
+tests/pre_r/test_math_002_authority_containment.py
+tests/pre_r/test_pr009_enforcement.py
+tests/pre_r/test_response_boundary.py
+tests/test_iso_claim_gate.py
+tests/test_policy_mapper/test_engine.py

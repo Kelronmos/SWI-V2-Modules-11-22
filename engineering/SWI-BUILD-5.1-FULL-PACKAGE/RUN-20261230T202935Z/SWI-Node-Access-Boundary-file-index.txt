@@ -1,0 +1,10 @@
+AUTHORS_AND_LEGACY.md
+LICENSE
+README.md
+docs/STAGE1_BUILD_GUIDE.md
+swi_node_access/__init__.py
+swi_node_access/boundary.py
+swi_node_access/contracts.py
+swi_node_access/demonstrator.py
+swi_node_access/evidence.py
+test/test_access_boundary.py

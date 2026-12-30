@@ -1,0 +1,4 @@
+78ba93e62103a2d4f083c18374d79474104051fc | 2026-09-17T21:22:24+02:00 | Keletso Ronald Mosidila | docs: AUTHORS_AND_LEGACY for NAB under SWI-CLL
+981c224bf6fc665d8045f44ec2b91c0d4235cc52 | 2026-09-17T21:22:15+02:00 | Keletso Ronald Mosidila | legal: add full SWI Community & Legacy Licence (SWI-CLL) v1.0
+0bc591fca9a21cc40e42af3ba15112f5ee84545f | 2026-09-17T00:37:00+02:00 | Keletso Ronald Mosidila | Stage 1: node-access boundary demonstrator + 14 adversarial tests
+d88c909fb4c8b3d865a5a68d870373a7a65aabf4 | 2026-09-17T00:35:01+02:00 | Keletso Ronald Mosidila | Initial commit

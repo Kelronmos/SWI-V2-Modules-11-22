@@ -1,0 +1,9 @@
+.gitignore
+LICENSE
+README.md
+SWI_V103_API_Foundation.zip
+docs/ARCHITECTURE_POSITION.md
+docs/CONNECTION_REQUIREMENTS.md
+docs/LIMITATIONS.md
+docs/STATUS.md
+src/api.rs

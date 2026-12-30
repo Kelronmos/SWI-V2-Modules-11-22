@@ -1,0 +1,851 @@
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "SWI BUILD 5.1 — TARGETED RECOVERY"
+[?2004lSWI BUILD 5.1 — TARGETED RECOVERY
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "UTC=$STAMP"
+[?2004lUTC=20261230T203139Z
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "OUTPUT=$OUT"
+[?2004lOUTPUT=/storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m NAMES=(
+[?2004l[?2004h>   SWI-V1-Module-1-10
+[?2004l[?2004h>   SWI-V2-Modules-11-22
+[?2004l[?2004h>   SWI-Node-Access-Boundary
+[?2004l[?2004h>   swi-firefly-memory
+[?2004l[?2004h>   structured-workflow-intelligence-rust
+[?2004l[?2004h>   SWI_V103_API_Foundation
+[?2004l[?2004h> )
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m for NAME in "${NAMES[@]}"; do
+[?2004l[?2004h>     REPO="$REPOS/$NAME"
+[?2004l[?2004h>     [ -d "$REPO/.git" ] || continue
+[?2004l[?2004h> 
+[?2004l[?2004h>     DEST="$OUT/$NAME"
+[?2004l[?2004h>     mkdir -p "$DEST"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "========================================"
+[?2004l[?2004h>     echo "REPOSITORY=$NAME"
+[?2004l[?2004h>     echo "HEAD=$(git -C "$REPO" rev-parse HEAD)"
+[?2004l[?2004h>     echo "BRANCH=$(git -C "$REPO" branch --show-current)"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo "WORKTREE_STATUS:"
+[?2004l[?2004h>     git -C "$REPO" status --short
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "IDENTIFIER OBJECT PREFIX SEARCH"
+[?2004l[?2004h> 
+[?2004l[?2004h>     git -C "$REPO" cat-file \
+[?2004l[?2004h>       --batch-all-objects \
+[?2004l[?2004h>       --batch-check='%(objectname) %(objecttype) %(objectsize)' \
+[?2004l[?2004h>       2>"$DEST/object-errors.txt" |
+[?2004l[?2004h>       awk 'index($1,"7b8d4f")==1' \
+[?2004l[?2004h>       > "$DEST/identifier-objects.txt" || true
+[?2004l[?2004h> 
+[?2004l[?2004h>     cat "$DEST/identifier-objects.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "UNREACHABLE COMMITS"
+[?2004l[?2004h> 
+[?2004l[?2004h>     git -C "$REPO" fsck --full --no-reflogs --unreachable \
+[?2004l[?2004h>       > "$DEST/fsck.txt" 2>&1 || true
+[?2004l[?2004h> 
+[?2004l[?2004h>     awk '$2=="commit" {print $3}' "$DEST/fsck.txt" \
+[?2004l[?2004h>       > "$DEST/unreachable-commits.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo "COUNT=$(wc -l < "$DEST/unreachable-commits.txt")"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "UNREACHABLE COMMITS CONTAINING TARGET PATH"
+[?2004l[?2004h> 
+[?2004l[?2004h>     : > "$DEST/target-path-commits.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     while IFS= read -r COMMIT; do
+[?2004l[?2004h>         [ -n "$COMMIT" ] || continue
+[?2004l[?2004h> 
+[?2004l[?2004h>         if git -C "$REPO" ls-tree -r --full-tree "$COMMIT" \
+[?2004l[?2004h>           2>/dev/null |
+[?2004l[?2004h>           grep -q 'spine_inspector\.py'; then
+[?2004l[?2004h>             echo "$COMMIT" >> "$DEST/target-path-commits.txt"
+[?2004l[?2004h>         fi
+[?2004l[?2004h>     done < "$DEST/unreachable-commits.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     cat "$DEST/target-path-commits.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "UNREACHABLE EXACT-SIZE BLOBS"
+[?2004l[?2004h> 
+[?2004l[?2004h>     awk '$2=="blob" {print $3}' "$DEST/fsck.txt" \
+[?2004l[?2004h>       > "$DEST/unreachable-blobs.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     : > "$DEST/exact-size-blobs.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     while IFS= read -r OID; do
+[?2004l[?2004h>         [ -n "$OID" ] || continue
+[?2004l[?2004h> 
+[?2004l[?2004h>         SIZE="$(git -C "$REPO" cat-file -s "$OID" 2>/dev/null || true)"
+[?2004l[?2004h> 
+[?2004l[?2004h>         if [ "$SIZE" = "20747" ]; then
+[?2004l[?2004h>             echo "$OID" >> "$DEST/exact-size-blobs.txt"
+[?2004l[?2004h>         fi
+[?2004l[?2004h>     done < "$DEST/unreachable-blobs.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     while IFS= read -r OID; do
+[?2004l[?2004h>         [ -n "$OID" ] || continue
+[?2004l[?2004h> 
+[?2004l[?2004h>         FILE="$DEST/blob-$OID.bin"
+[?2004l[?2004h> 
+[?2004l[?2004h>         git -C "$REPO" cat-file blob "$OID" > "$FILE"
+[?2004l[?2004h> 
+[?2004l[?2004h>         echo "CANDIDATE=$FILE"
+[?2004l[?2004h>         sha256sum "$FILE"
+[?2004l[?2004h>         wc -c "$FILE"
+[?2004l[?2004h>     done < "$DEST/exact-size-blobs.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "RELEVANT CURRENT COMPONENTS"
+[?2004l[?2004h> 
+[?2004l[?2004h>     git -C "$REPO" ls-tree -r --name-only HEAD |
+[?2004l[?2004h>       grep -Ei \
+[?2004l[?2004h>       'governance|authority|approval|admission|evidence|integrity|recovery|provenance|trusted|policy|audit|ledger|workflow|security|signature|nonce|validation' \
+[?2004l[?2004h>       > "$DEST/relevant-components.txt" || true
+[?2004l[?2004h> 
+[?2004l[?2004h>     cat "$DEST/relevant-components.txt"
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo
+[?2004l[?2004h>     echo "PROMISOR WARNINGS"
+[?2004l[?2004h> 
+[?2004l[?2004h>     if [ -s "$DEST/object-errors.txt" ]; then
+[?2004l[?2004h>         head -15 "$DEST/object-errors.txt"
+[?2004l[?2004h>     else
+[?2004l[?2004h>         echo "NO_OBJECT_SCAN_ERROR_RECORDED"
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l
+========================================
+REPOSITORY=SWI-V1-Module-1-10
+HEAD=533eab682280b6d72d39021253def18b05fe34f5
+BRANCH=main
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=288
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+.github/workflows/ci.yml
+.github/workflows/swi-v47-discipline.yml
+SECURITY.md
+SWI_security_self_check_pilot.zip
+docs/AUTHORITY_BOUNDARY_MODEL.md
+docs/CRYPTOGRAPHIC_EVIDENCE_CONTRACT_V1.md
+docs/EVIDENCE_BOUNDARY_230_STEP_STATUS.md
+docs/EVIDENCE_MATRIX.md
+docs/FOUNDATION_EVIDENCE_PRODUCER.md
+docs/FOUNDATION_REPAIR_AND_V1_V2_ADMISSION_MANUAL.md
+docs/GOVERNANCE_LOCK.md
+docs/MODULE_05_EVIDENCE.md
+docs/MODULE_10_ADMISSION_STATUS.md
+docs/PRIVATE_CANONICAL_SECURITY_MODEL.md
+docs/SECURITY_MAZE_PATH_INVENTORY.md
+docs/SECURITY_MAZE_RESIDUAL_PATHS.md
+docs/SECURITY_MAZE_V1_PATH_CLOSURE_REPORT.md
+docs/SECURITY_MAZE_V1_REMAINING_CONSTRUCTION_ROADMAP.md
+docs/SECURITY_MAZE_V1_STATUS.md
+docs/SWI_EVIDENCE_MODEL.md
+docs/SWI_EXTERNAL_SOURCE_ADMISSION_POLICY.md
+docs/SWI_EXTERNAL_SOURCE_ADMISSION_STATUS.md
+docs/SWI_INTEROPERABLE_ORGANIZATION_WORKFLOW_TEMPLATE.md
+docs/SWI_REFERENCE_POLICY.md
+docs/SWI_SECURITY_INVARIANTS.md
+docs/SWI_VALIDATION_HARNESS.md
+docs/V4_LESSONS_AND_EVIDENCE_DISCIPLINE.md
+evidence/claims/swi_workflow_001_claim.json
+evidence/formation_path_registry.json
+evidence/manifests/README.md
+evidence/swi-v47/README.md
+evidence/swi-v47/claims/SWI-FM005-001.json
+evidence/swi-v47/claims/SWI-WORKFLOW-001.json
+evidence/swi-v47/manifests/MANIFEST.template.json
+incident-hardening/docs/SWI_AUTHORITY_MODEL.md
+incident-hardening/evidence/invariants.json
+reports/security_maze_repair/BASELINE.md
+reports/security_maze_repair/FINAL_REPORT.md
+reports/security_maze_repair/fm_status.json
+schemas/swi_validation_evidence.schema.json
+scripts/export_travel_evidence.py
+scripts/swi_validation_harness.py
+security/self_check.py
+src/verification/admission_contract.mjs
+src/verification/admission_contract.test.mjs
+swi_core/admission_boundary.py
+swi_core/authority.py
+swi_core/evidence_artifact.py
+swi_core/foundation_evidence.py
+swi_core/interoperability/evidence.py
+swi_core/module02_security_probe.py
+swi_core/module09_audit_logger.py
+swi_core/security_maze.py
+swi_core/source_admission/__init__.py
+swi_core/source_admission/change_control.py
+swi_core/source_admission/claims.py
+swi_core/source_admission/decision.py
+swi_core/source_admission/evidence.py
+swi_core/source_admission/halt.py
+swi_core/source_admission/models.py
+swi_core/source_admission/open_source.py
+swi_core/source_admission/replay.py
+swi_test_helpers/admission.py
+test/adversarial/test_cryptographic_evidence_artifact.py
+test/adversarial/test_cryptographic_evidence_inventory_binding.py
+test/adversarial/test_security_maze_fm_open_attacks.py
+test/adversarial/test_security_maze_path_closure.py
+test/adversarial/test_security_maze_residual_apis.py
+test/adversarial/test_security_maze_state_machine.py
+test/adversarial/test_security_maze_v1.py
+test/adversarial/test_security_maze_v1_authenticity.py
+test/adversarial/test_security_probe_boundaries.py
+test/adversarial/test_source_admission_change_control.py
+test/adversarial/test_source_admission_halt.py
+test/adversarial/test_source_admission_replay.py
+test/adversarial/test_trainer_admission_gate.py
+test/helpers_admission.py
+test/test_audit_logger_malformed.py
+test/test_authority_non_escalation.py
+test/test_canonicalization_integrity.py
+test/test_foundation_evidence_export.py
+test/test_foundation_evidence_json_travel.py
+test/test_security_probe_kernel.py
+test/test_trainer_persistence_integrity.py
+verification/properties/SWI-WORKFLOW-001.md
+verification/properties/SWI-WORKFLOW-002.md
+verification/properties/SWI-WORKFLOW-003.md
+verification/tla/models/swi_workflow_001.cfg
+verification/tla/properties/swi_workflow_001.md
+verification/tla/properties/swi_workflow_002.md
+verification/tla/properties/swi_workflow_003.md
+verification/tla/specs/swi_workflow_001.tla
+verification/tla/v47/SWIWorkflowV47.cfg
+verification/tla/v47/SWIWorkflowV47.tla
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+
+========================================
+REPOSITORY=SWI-V2-Modules-11-22
+HEAD=9473dda078d38449fa349111b53de87270a5d8f3
+BRANCH=swi-evidence/trusted-source-spine-examination-20261230
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=523
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+5620e68daae3f4a7857b513dd054095e15fd65c5
+aee04bdd059bf5c1823679058fe177772b119830
+bb401276ee3a32a822a518b18054d51c6490a20b
+2e61f0dc8099e866ef4f29ef4346211c78d11702
+81019ff0954b9e0d36dc9ee4ca9174a4878c48b6
+af41a2be513df6402a1c6e088cefb58945322a72
+c0c1a0568907bec3f3b7a9f233accae0ec874a04
+2e42b298c1a6fc6e7d3dcc721f1d3c41baaaa6a4
+82c27ef32d8e618821543a0dee9004b50e9e06c8
+8c629bb95af10a0172ecb0afd77490397daac8b3
+a9a2037aeec82f5b89a00ac7c163727eb2d0840e
+b502c370429fda926bcb299fc2e569babc0a2f72
+2823a8527e6d3a0e87bd30977cb670fd6eea93a9
+ac43b030d1f453fe904ab69e2979fff0e601ef09
+de8385e2927f51911f667c8bd58c9cb46c68859e
+dbc414cb88275cc4fe758c578e1a881939e00953
+16c5f15934cc12b1321142af82b73747a5b9b191
+b245eb98cea9c475303bb19a26a9b5da45c8b29d
+51a67e48727ceb6f697beff42fbcabf15e1765aa
+6466a9945c9ab5de9b0c15d830ac55b60144f53d
+1347dfcb78f4016366ee26818a1552b9f424325f
+ca27e56187110fad58c04a6b917c2bf0be8fe61f
+0188abd6104a129f4c4b940118b1bda92b77418a
+3508487b15d1d8b4d30f2a1a9725034057a652e1
+b86806bad68b21c471338cbf55bac19af7f8f10f
+c4483a64cec354fb2612e58bd412000b7bfab7c1
+ea2888e70da65d52a8c7ed84055335368df6b6c8
+06a934cd054b41669b041b688afe3499784d1f11
+136913d6b71af36ecfc008dcd44c055c9f560561
+81294bb284f42db6a8a82426a8222d94687ac2db
+9da9d1ec51655442d1240548c0c0f92b17ed0870
+ade9d5387f17ae53a6b829e7aa71ef6caf70dac7
+d949b1a94e8e9abd0f8553f28004e80c5210aa37
+006ac6e237e81cb83f0101a69b9e41e845880558
+ff69aec322816fae857b7fdf1b2a863198f8c6e5
+24aad6fc42166abc33615f242b9f6bce1c3dae3d
+348a80a9dcea2e7f7f2c2b43382b75a80406067e
+350a6413267419f9c0e860b5cefc03c948d8a4da
+6f8ad010fa3c16e242e6ed112c338a0e63d24d02
+738ae7f37aa10aac1a9909d6e76248ce66c55c75
+9eea680c61f5fb642fe45a0ccfec09481cb8ba85
+9f2a2b1baf8f24e7122b970464e2a975f6186618
+190b1d946ff1737653b945a01916fb3e28624411
+628b7438619cb0e2aeb5ff32f6fa68a9427d15a8
+7debbe6cc3d8c18823fcd306f9c13185ec77d0e4
+e56b15c88e811f27ba9e71c080ba44b062f696ba
+fbabc71655d719364cbf9ff1aaec4609aeb663ec
+378c856e9081cbaea580a2c433881ea24c54b7e9
+49cc1e65944a69621e4724fc64cd347f653a743c
+c26cfeb82bde7defad445e7395cb22b6229d1868
+e5ec2acc9b3283e09f278e8c2987483687ba602b
+e2acca68d778db764f93f0ba6f62d726dc6805ea
+0e2de7b4f9aff6a78fa6786d081be31bbe1b31fc
+63ed083164d7090ac1045807a860385f6d6be65f
+a60dd4805a39ef8c172b65ba9007a0365174f8cd
+e60d8dd73be27508fe3f031c8cadf3290da82fc4
+428e79c5301c5275579cd018d0192f0888fddfdd
+834e77d7efd19fd6f43b9eb21a81477ced8f9e56
+8cae7ebd11f2e3dffc12908d7108fc7e1c1fd358
+b96f3cfff7fcccaf7c11c2d2c1414eff2afb0f41
+4370e98278f5fa61271352b905423cd956d23b45
+62f061e1533342a5d5ee41236285d04ab46b53a4
+a670ee70e1cbece254414aa4cab46a681764f29b
+d07086d2716c7bcafe010ce1517ccf03615a9b38
+15312ac425cba5e2c08b8719a2967b5bdd94649c
+4ef16e531c10fffe937ff94bb5102d2cb9f80273
+5251c9900490e7655a3437150c0d683f991fb3b3
+b9519c725c58c44d86e44a537041819994287018
+ba71a28b78e37ac1eed1cf419989218abc28a12e
+d891819427e2946cbed0aad2caae691013cff7b7
+1df25c364ac5ec7cdaa348e03d9a14df141b3fbf
+2fd211efdaf5aea28dd117002739ff5fddf53636
+9932009e33143996aecf98da2a940eb2ada76f3f
+ab320c66c29e557b51f92b61261bf7763531fe1b
+b2b23b4c3c18aab87f8013be8e72d0f946d7bee5
+d952c0d46b92e8fe40bf18afefea38e8abaf0cc2
+54b30a3640e5fffd5c9516360616af84a37686e6
+6cd318667086060d3acb1f7a6995417d0fb09592
+70b3ff96c404f96174d3b99b01a60df473c76284
+15d481bda4b43cb77cb3bcef1e170b6a7200e88e
+6ff42389cb3197e8e72fc31655a5824b7bf2b5e2
+6e54f85cd8683c9c60f6191291c6cd90b4719252
+03f5ee1a66a2d5e1c29ca56c000dc8e1450a5a77
+3315a85d498781aed375e58f6cdc95eca09ee805
+36f5937490c0ee2ce856113cac545eee0a7713c8
+abf5c9ba674e58ff4c757903a50e311adc2c7299
+ba95150368e531fcc0396a98265922b7c828ce1a
+0c9602e32f0fb6ebff6d2a9a16d62311eaaf2bce
+1456d9a0a1acf172c7329feed30d5f7b2ab0bcc4
+3cf655140786f83025b2f7f8d494f4a615224d40
+6836c5a8d9d58d408771e16625273ac3827056ce
+a5f6af66dcc7005e51ccff1f484b4923e387b758
+d3b6c6f2cd84c7baba4adcea43f75aec2506d440
+d31616605f3b72b12ed2e84d9d59f661bc464e43
+dcb6962b3c6975808b42b1ca6140191ed64f1da6
+f1f630a58179d7e0086e00d9355d0dd2f7b4c5a2
+95d7c5b9e1eaf6c990b9509568e6d4c1b5b7a239
+d13793e2c88692ae848a3734b81a15a10749868a
+df17a8ef19afaf284559398323f7f84fc9b8a477
+fe97483e5e0fda2213b6aa119e1d9042d6425b90
+049802546ad5dc944adc80adeae55005ece75d5d
+1178778ffe4920df9e043f8f6a7ad8d5995892b3
+1af819380bbd5fd005f75745597e96954a0bbd9e
+27981fba65979712876165d7b847bc18d4f3550e
+4eb84b90301bf116b8a5f3c99a9d34cb855f2115
+78187f7f40e905ffb6c480e2c65f66b35491facd
+8298014d0e1799cf5771af32b00bab1220dbe88f
+d4b86c655971910890958d0b1e7643ee98c9af8e
+f118ebf585e712f48b36c3d7b7ba52f048907723
+26591dbc1bbf05fb0e76b11886c4504832938faa
+3f99d163bcc50e7c613298d958c5844029968df5
+50196cfae0a3fb5f0cfb5324e7b264f62191d3e4
+79d9e90a8b29eefbbcdd08cc26a342bb20516998
+7b9947b0d7b7fb032676459f0fc948a503df3ffc
+7b19ea637b35a63d27763915297174177207b4b2
+51fa795e6255f21e6d74a20c23838dbfecec7e03
+073b3cac27799f82e208bd778f31fbe3695cf2d8
+f97b2a60b7353bd87aee9cda7ce1942f74c9278b
+089cd7524b44472f6d01e789b63629fb44878dba
+703c043bc6e6241a7e82e5308a636c60874b9037
+9cdc585b30186d40b59a2b1a37af44ddf377e7ad
+efbd8d9ec638489f54026f0f33a3b799c5141280
+fabd656f87f6a59aeff309deed82a535e1c69643
+10befa208540bc925ac0d4df4838fb07c57eae51
+215e898a4caae0c6be0cc5f0be070cd2f7af00b3
+245ec74c4943b93a1710cf1621aafdce3dac9cba
+6d7eb6f820d31b9cf70190f3c49002b5d14eed2b
+bc9e54d4ccabbee21c5bc778315f4cbd04bcd63c
+c3de4824e64866d1f2ab9d67ea2cf5a20d945cc6
+c7be70d82c42ff73f27ac517aef668b356288a1c
+d3bef7caceeada82043704660e3b7053bb6372df
+4e9fac1a65dee4a354243a233deefa0506994f22
+56ffe629f8718664ddcdacc21bfaf415b26d333d
+649faf018d12911dae1478e120dbe21de122b7c4
+a19f45a8f10e52919655a0fdf002c4ace66d1ed0
+a5bffc117c5ab1c9ab1e5573b07f1842b8dc970b
+d15f2a60677e72d3806ab066e905025a241b51a0
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+.github/workflows/iso-claim-gate.yml
+.github/workflows/law_adversarial.yml
+.github/workflows/pre_r_boundary.yml
+.github/workflows/swi_v2_ci.yml
+.github/workflows/trusted_source_boundary.yml
+.github/workflows/two_checkout_travel.yml
+Local Independent Tests/0001-fix-execution_integrity-restore-compilable-body-from-1.patch
+Local Independent Tests/0001-fix-execution_integrity-restore-compilable-body-from.patch
+Local Independent Tests/0003-fix-trusted_source-reconstruct-spine_inspector-from-.patch
+Local Independent Tests/Firefly/SWI_FIREFLY_REPLAY_EVIDENCE_2026-11-05.zip
+Local Independent Tests/LOCAL_EVIDENCE_IMPORT_UPDATE_2026-11-01-1.md
+Local Independent Tests/LOCAL_EVIDENCE_IMPORT_UPDATE_2026-11-01.md
+Local Independent Tests/Local SWI repository evidence import
+Local Independent Tests/SWI_Public_Evidence_Lab_Retest_Patch_2026-11-04.zip
+Local Independent Tests/SWI_V2_REPOSITORY_AUDIT_2026-11-01-1.md
+Local Independent Tests/camera_telemetry_authority_research.zip
+SECURITY.md
+SWI_FIREFLY_REPLAY_EVIDENCE_2026-11-05.zip
+SWI_ISO_Evidence_Replay_Lab_Pack/INTEGRATION_STATUS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/LOCAL_RUN_AND_LIMITATIONS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/README.md
+SWI_ISO_Evidence_Replay_Lab_Pack/REPOSITORY_UPDATE_STATUS.md
+SWI_ISO_Evidence_Replay_Lab_Pack/catalogue/initial_five.json
+SWI_ISO_Evidence_Replay_Lab_Pack/crypto/public-keys/README.md
+SWI_ISO_Evidence_Replay_Lab_Pack/evidence/schema/swi_evidence_v1.schema.json
+SWI_ISO_Evidence_Replay_Lab_Pack/evidence/serial-ledger/SERIAL_POLICY.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-12792-2025/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-23894-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-42001-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-5338-2023/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/ISO-IEC-TS-42119-2-2025/01_STANDARD_REFERENCE.json
+SWI_ISO_Evidence_Replay_Lab_Pack/standards/STATUS_MATRIX.csv
+SWI_ISO_Evidence_Replay_Lab_Pack/swi_iso_lab/__init__.py
+SWI_ISO_Evidence_Replay_Lab_Pack/tools/run_local_pack_validation.py
+SWI_ISO_Evidence_Replay_Lab_Pack/tools/verify_local_records.py
+audit/INITIAL_REPOSITORY_ASSESSMENT.md
+audit/ISO_LAB_COMPLETION_REPORT.md
+audit/PACKAGE_MIRROR_REPORT.json
+audit/PACKAGE_MIRROR_REPORT.md
+docs/ADMISSION_CONTRACT.md
+docs/AUTHORITY_BOUNDARY_CI_RECORD.md
+docs/AUTHORITY_BOUNDARY_MODEL.md
+docs/CLAIM_LEDGER_M11.md
+docs/CURRENT_TIP_AUDIT_AND_EVIDENCE_RECONCILIATION_MANUAL.md
+docs/ED25519_SIGNATURE_PRIMITIVE.md
+docs/EVIDENCE_FRESHNESS_STATUS_2026-09-23.md
+docs/EVIDENCE_MODEL.md
+docs/EVIDENCE_STATUS_PR9.md
+docs/EXECUTION_INTEGRITY_BOUNDARY.md
+docs/GOVERNANCE_LOCK.md
+docs/LAW_AUTHORITY_BOUNDARY.md
+docs/LAW_INTEGRITY_MODEL.md
+docs/LAW_POLICY_MAPPING.md
+docs/M11_AUDIT_BASELINE_FREEZE.md
+docs/M11_AUDIT_SUMMARY.json
+docs/M11_EVIDENCE_COLLECTION_AND_SEAL_VERIFICATION.md
+docs/M11_FINAL_AUDIT_ADVERSARIAL_SEAL_MANUAL.md
+docs/M11_FINAL_AUDIT_AND_SEAL_MANUAL.md
+docs/M11_FINAL_AUDIT_REPORT.md
+docs/M11_SEAL_AUDIT_WORKSHEET.md
+docs/MODULE_AUTHORITY_BOUNDARY.md
+docs/POLICY_LAW_REGION_STANDARDS_MAPPER.md
+docs/SCAR_FIREFLY_CONTRACT_AUDIT.md
+docs/SCAR_FIREFLY_POLICY_RESOLUTION.md
+docs/SECURITY_BOUNDARY.md
+docs/SWI_TEACHING_GUIDE_MEMORY_BOUNDARY_AUDIT.md
+docs/SWI_TRUSTED_SOURCE_BOUNDARY_PLACEHOLDER.md
+docs/TRUTH_ASSUMPTION_LEDGER.md
+docs/V47_CLAIM_LEDGER.md
+docs/WP02_EVIDENCE_INHERITANCE_MATRIX_2026-09-24.md
+docs/audits/SWI_V2_POST_AUDIT_REMEDIATION_REGISTER.md
+docs/audits/SWI_V2_REPOSITORY_AUDIT_2026-11-01.md
+docs/evidence/SWI_GOVERNING_FORMULA_TEST_RECORD.md
+docs/evidence/foundation_evidence.json
+docs/experimental/CEK_ALIGNMENT_MONITOR_LEDGER.json
+docs/experimental/CEK_ALIGNMENT_MONITOR_STAGE3_4_EVIDENCE.md
+docs/iso/ISO_CLAIM_GOVERNANCE.md
+docs/pre-R/LAW_TRUTH_AUDIT_CHECKLIST.md
+docs/pre-R/LAW_TRUTH_EVIDENCE_RECORD.md
+docs/pre-R/PR009_DIAGNOSTIC_EVIDENCE_2026-09-21.md
+docs/runtime/CLAIM_EVIDENCE_LEDGER.md
+docs/runtime/EVIDENCE_FRESHNESS_CONTRACT.md
+docs/runtime/HUMAN_AUTHORITY.md
+docs/runtime/MEMORY_DEFINITION_AUTHORITY_CHAIN.md
+docs/security/TAMPER_AND_PRIVACY_BOUNDARY.md
+evidence/REMOTE_RECOVERY_PENDING.json
+evidence/claim-ledger.json
+evidence/closure/CLAIM_MATRIX.json
+evidence/closure/EVIDENCE_ROOT.sha256
+evidence/closure/LIMITATIONS.md
+evidence/closure/README.md
+evidence/closure/REPOSITORY_INVENTORY.md
+evidence/closure/STATUS_SUMMARY.md
+evidence/examinations/trusted-source-spine-adversarial-probe-findings-20261230.md
+evidence/execution_authority_gate_test_record.json
+evidence/governing_boundary_bind_test_record.json
+evidence/governing_formula_test_record.json
+evidence/iso_claim_status.json
+evidence/iso_compatibility_claim_level_1.json
+evidence/law/README.md
+evidence/law/formal-results.json
+evidence/law/manifest.json
+evidence/law/replay-results.json
+evidence/law/test-results.json
+evidence/pre_r/README.md
+evidence/pre_r/baseline.branch
+evidence/pre_r/baseline.pytest
+evidence/pre_r/baseline.python
+evidence/pre_r/baseline.sha
+evidence/pre_r/baseline.timestamp
+evidence/schemas/iso_claim_status.schema.json
+evidence/structural_lifecycle_test_record.json
+evidence/trusted_source_boundary_placeholder.json
+experimental/cek_alignment_monitor/provenance.py
+experimental/law/authority.py
+experimental/law/integrity.py
+experimental/law/policy.py
+formal/z3/law_authority.py
+reports/execution_integrity/28961cb3d51e88eb279c0989f7fa5f49ec7a16e0.sha256
+reports/execution_integrity/6e5fdf11d8c65bcd802911fec0d8735482e09529.sha256
+reports/execution_integrity/latest.md
+research/camera-telemetry-authority/README.md
+research/camera-telemetry-authority/REPO_IMPORT.md
+research/camera-telemetry-authority/evidence/SHA256SUMS
+research/camera-telemetry-authority/requirements.txt
+research/synthetic-data-leak-replay/evidence/SHA256SUMS
+research/synthetic-data-leak-replay/evidence/environment.txt
+research/synthetic-data-leak-replay/evidence/replay-run.txt
+research/synthetic-data-leak-replay/evidence/replay-validated.json
+research/synthetic-data-leak-replay/evidence/replay.json
+research/synthetic-data-leak-replay/evidence/test-results.txt
+runner/admission.py
+runner/evidence.py
+runner/test_admission_callpath.py
+runner/test_callpath_signatures.py
+scripts/admit_travel_evidence.py
+scripts/generate_execution_integrity_report.py
+scripts/seal_travel_evidence.py
+scripts/swi_trusted_source_spine_inspect.py
+scripts/swi_trusted_source_spine_manual.sh
+swi_policy_mapper/__init__.py
+swi_policy_mapper/engine.py
+swi_policy_mapper/models.py
+swi_v2/execution_integrity.py
+swi_v2/kernel/admission.py
+swi_v2/kernel/authority.py
+swi_v2/module11/foundation_admission.py
+swi_v2/trusted_source/__init__.py
+swi_v2/trusted_source/spine_inspector.py
+test/adversarial/test_authority_bound_execute.py
+test/adversarial/test_execution_integrity.py
+test/fixtures/trusted_source/conflict_standard_as_law.json
+test/fixtures/trusted_source/forbidden_api_authority.json
+test/fixtures/trusted_source/malformed.json
+test/fixtures/trusted_source/missing_fields.json
+test/fixtures/trusted_source/unknown_values.json
+test/fixtures/trusted_source/valid_record.json
+test/test_admission_hardening.py
+test/test_authority_non_escalation.py
+test/test_m11_post_admission_seal.py
+test/test_module11_admission.py
+test/test_trusted_source_spine_inspector.py
+tests/cek_alignment_monitor/test_cek_authority_matrix.py
+tests/cek_alignment_monitor/test_cek_provenance.py
+tests/cek_alignment_monitor/test_cek_signature_boundary.py
+tests/experimental/cek_alignment_monitor/test_cek_provenance.py
+tests/experimental/cek_alignment_monitor/test_cek_signature_boundary.py
+tests/law/test_authority.py
+tests/law/test_event_integrity.py
+tests/law/test_evidence_freshness.py
+tests/law/test_integrity.py
+tests/law/test_policy_boundary.py
+tests/pre_r/test_math_002_authority_containment.py
+tests/test_policy_mapper/test_engine.py
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+
+========================================
+REPOSITORY=SWI-Node-Access-Boundary
+HEAD=78ba93e62103a2d4f083c18374d79474104051fc
+BRANCH=main
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=3
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+swi_node_access/evidence.py
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+
+========================================
+REPOSITORY=swi-firefly-memory
+HEAD=d551c90c612e27399025e059dd0ccdc6a2e5c52c
+BRANCH=main
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=7
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+AuditExport.ts
+EvidenceReport.tsx
+SecurityMaze.tsx
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+
+========================================
+REPOSITORY=structured-workflow-intelligence-rust
+HEAD=df6d01bad4208b966a3da006d2da4d5fc585646c
+BRANCH=main
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=7
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+src/policy.rs
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+
+========================================
+REPOSITORY=SWI_V103_API_Foundation
+HEAD=40770c53a6244bb240563d25564d40ebd9417cc4
+BRANCH=main
+WORKTREE_STATUS:
+
+IDENTIFIER OBJECT PREFIX SEARCH
+
+UNREACHABLE COMMITS
+COUNT=4
+
+UNREACHABLE COMMITS CONTAINING TARGET PATH
+
+UNREACHABLE EXACT-SIZE BLOBS
+
+RELEVANT CURRENT COMPONENTS
+
+PROMISOR WARNINGS
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo
+[?2004l
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "========================================"
+[?2004l========================================
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "FINAL REPOSITORY INTEGRITY"
+[?2004lFINAL REPOSITORY INTEGRITY
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m for NAME in "${NAMES[@]}"; do
+[?2004l[?2004h>     REPO="$REPOS/$NAME"
+[?2004l[?2004h>     [ -d "$REPO/.git" ] || continue
+[?2004l[?2004h> 
+[?2004l[?2004h>     echo "$NAME"
+[?2004l[?2004h>     echo "HEAD=$(git -C "$REPO" rev-parse HEAD)"
+[?2004l[?2004h> 
+[?2004l[?2004h>     if [ -z "$(git -C "$REPO" status --porcelain)" ]; then
+[?2004l[?2004h>         echo "WORKTREE_CLEAN=YES"
+[?2004l[?2004h>     else
+[?2004l[?2004h>         echo "WORKTREE_CLEAN=NO"
+[?2004l[?2004h>         git -C "$REPO" status --short
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004lSWI-V1-Module-1-10
+HEAD=533eab682280b6d72d39021253def18b05fe34f5
+WORKTREE_CLEAN=YES
+SWI-V2-Modules-11-22
+HEAD=9473dda078d38449fa349111b53de87270a5d8f3
+WORKTREE_CLEAN=YES
+SWI-Node-Access-Boundary
+HEAD=78ba93e62103a2d4f083c18374d79474104051fc
+WORKTREE_CLEAN=YES
+swi-firefly-memory
+HEAD=d551c90c612e27399025e059dd0ccdc6a2e5c52c
+WORKTREE_CLEAN=YES
+structured-workflow-intelligence-rust
+HEAD=df6d01bad4208b966a3da006d2da4d5fc585646c
+WORKTREE_CLEAN=YES
+SWI_V103_API_Foundation
+HEAD=40770c53a6244bb240563d25564d40ebd9417cc4
+WORKTREE_CLEAN=YES
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo
+[?2004l
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "ORIGINAL_SOURCE_RECOVERY=NOT_ESTABLISHED"
+[?2004lORIGINAL_SOURCE_RECOVERY=NOT_ESTABLISHED
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "CANDIDATE_EXECUTION=NO"
+[?2004lCANDIDATE_EXECUTION=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "SOURCE_REPLACEMENT=NO" [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K"
+[?2004lSOURCE_REPLACEMENT=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "DEPENDENCY_INSTALLATION=NO"
+[?2004lDEPENDENCY_INSTALLATION=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "REMOTE_FETCH=NO"
+[?2004lREMOTE_FETCH=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "MERGE=NO"
+[?2004lMERGE=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "DEPLOYMENT=NOT_PERFORMED"
+[?2004lDEPLOYMENT=NOT_PERFORMED
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "SEALED=NO"
+[?2004lSEALED=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "PRODUCTION_AUTHORIZED=NO"
+[?2004lPRODUCTION_AUTHORIZED=NO
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo
+[?2004l
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "REPORT=$REPORT"
+[?2004lREPORT=/storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/EXAMINATION.txt
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m find "$OUT" -type f -print0 |
+[?2004l[?2004h>   sort -z |
+[?2004l[?2004h>   xargs -0 sha256sum > "$OUT/SHA256SUMS.txt"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m cat "$OUT/SHA256SUMS.txt"
+[?2004l33be97b696d7601a9c869f7935fd8b0053415d5aa5da227b3c9d39a0d7a6b7d1  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/EXAMINATION.txt
+88a56631d7ba7442b5e24664de5d2e392fd2ac77b7142ea6a935bbf71d266f44  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SHA256SUMS.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/exact-size-blobs.txt
+5ef981c2b89cc7c37647752aad8357005dec145ea7d0fa139e91ce52ee2e88b3  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/object-errors.txt
+08975395e7304daa644fac23abb77dc2db97582994b7ada9fddcd9bdbfdbba2a  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/relevant-components.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/target-path-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/unreachable-blobs.txt
+d5490a9c14a61a6d680d52382dfadbd024cea1f7ca04166cee3a563b1270b651  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-Node-Access-Boundary/unreachable-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/exact-size-blobs.txt
+e23caeb1154160e722fc875d5855f806a16ed0c83a22daaf57d19ba4b8aa6ac4  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/object-errors.txt
+ab4d50152193f5e3d011f6665c705d91d97d23f1b83250cff304d1063d052730  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/relevant-components.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/target-path-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/unreachable-blobs.txt
+fe4c70eb6dbd184376a4830028b149bd1f78b949109ec8b5e697a26a8074def9  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V1-Module-1-10/unreachable-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/exact-size-blobs.txt
+cc90f1fa944e55d937dee4cd0a326318d8243c926666f5c15c9e54b0a63bc988  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/object-errors.txt
+e1b39534fafd18108058d5f0c0d95355ec6ce13df35e82c58c67ccec1eeb87b9  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/relevant-components.txt
+2dca51900f8dd2812282ae469034f11e093d5b45694821567cb3e4ad65850abf  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/target-path-commits.txt
+6055ee7f4199e5026a3e2f8d2cb2b35e0e37418c0d5dfd1a6ba79a79f9a4c471  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/unreachable-blobs.txt
+d7ca5d09e32fd22a8e0b4132ece6f2fe1f8b5296e498a1cbf1322f14cab095fd  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI-V2-Modules-11-22/unreachable-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/exact-size-blobs.txt
+54fa3f8b969ced77deb059e01a736dae0fb1df5bd077e29d44e0d6e1001a88d3  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/object-errors.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/relevant-components.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/target-path-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/unreachable-blobs.txt
+e36d9dc469e5d45c9f23f4b8cee1389215a80214b8ccb1f2131dd9fb53d5bb7b  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/SWI_V103_API_Foundation/unreachable-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/exact-size-blobs.txt
+5febe5124b8c411b7b36dcc353ca96ca385862ca806d346fe2c0e57c3a729074  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/object-errors.txt
+9f4c3c7536edca7356b936a06498b90a158b678b12247d07eaefa231b69ef242  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/relevant-components.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/target-path-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/unreachable-blobs.txt
+73733affb39869f7c4e4c1cc252055ce4e5f57c9578452ec42009cbe42901b73  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/structured-workflow-intelligence-rust/unreachable-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/exact-size-blobs.txt
+c11eef4bc9c3645414d591245fa7e1ae6ee53329b6b25de8e5d24d1ee53c4608  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/fsck.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/identifier-objects.txt
+e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/object-errors.txt
+cb9661f35785b2d099c894bab4808258001310ab802c3d3ce72915048ae67b4e  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/relevant-components.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/target-path-commits.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/unreachable-blobs.txt
+f397637ea0af930e708a86a60b55e86629728228ddf2a4f923a85c8905ae8d6e  /storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE/RECOVERY-UPGRADE-20261230T203139Z/swi-firefly-memory/unreachable-commits.txt
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "TARGETED_EXAMINATION_FINISHED"
+[?2004lTARGETED_EXAMINATION_FINISHED
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [K[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [K[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [K[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m set -eu
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m REPO="$HOME/swi-repos/SWI-V2-Modules-11-22"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m PKG="/storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m BRANCH="swi-build-5.1-full-package-20261230"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m DEST="$REPO/engineering/SWI-BUILD-5.1-FULL-PACKAGE"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== PRE-COMMIT SAFETY CHECK ==="
+[?2004l=== PRE-COMMIT SAFETY CHECK ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [ -d "$REPO/.git" ] || {
+[?2004l[?2004h>   echo "STOP: V2 repository not found."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> }
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [ -d "$PKG" ] || {
+[?2004l[?2004h>   echo "STOP: Package directory not found."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> }
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [ -z "$(git -C "$REPO" status --porcelain)" ] || {
+[?2004l[?2004h>   echo "STOP: V2 working tree is not clean."
+[?2004l[?2004h>   git -C "$REPO" status --short
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> }
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m if git -C "$REPO" show-ref --verify --quiet "refs/heads/$BRANCH"; then
+[?2004l[?2004h>   echo "STOP: Local branch already exists."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> fi
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m if git -C "$REPO" ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+[?2004l[?2004h>   echo "STOP: Remote branch already exists."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> fi
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m [ ! -e "$DEST" ] || {
+[?2004l[?2004h>   echo "STOP: Destination already exists."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> }
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== PACKAGE SIZE ==="
+[?2004l=== PACKAGE SIZE ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m du -sh "$PKG"
+[?2004l4.2M	/storage/1291-1611/TERMUX/WORKSPACE/SWI-BUILD-5.1-FULL-PACKAGE
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== LARGE FILE CHECK ==="
+[?2004l=== LARGE FILE CHECK ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m find "$PKG" -type f -size +20M -print
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m if find "$PKG" -type f -size +20M | grep -q .; then
+[?2004l[?2004h>   echo "STOP: Review large files before committing."
+[?2004l[?2004h>   exit 1
+[?2004l[?2004h> fi
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== PRESERVE CURRENT BASELINE ==="
+[?2004l=== PRESERVE CURRENT BASELINE ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m git -C "$REPO" rev-parse HEAD > "$PKG/../V2-BASELINE-BEFORE-PACKAGE.txt"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m BASELINE="$(cat "$PKG/../V2-BASELINE-BEFORE-PACKAGE.txt")"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "BASELINE=$BASELINE"
+[?2004lBASELINE=9473dda078d38449fa349111b53de87270a5d8f3
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== CREATE NEW BRANCH ==="
+[?2004l=== CREATE NEW BRANCH ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m git -C "$REPO" switch -c "$BRANCH"
+[?2004lSwitched to a new branch 'swi-build-5.1-full-package-20261230'
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m 
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m echo "=== COPY PACKAGE ==="
+[?2004l=== COPY PACKAGE ===
+[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m mkdir -p "$(dirname "$DEST")"
+[?2004l[?2004h[0;32m.../TERMUX/WORKSPACE[0m [0;97m$[0m cp -a "$PKG" "$DEST"
+[?2004l

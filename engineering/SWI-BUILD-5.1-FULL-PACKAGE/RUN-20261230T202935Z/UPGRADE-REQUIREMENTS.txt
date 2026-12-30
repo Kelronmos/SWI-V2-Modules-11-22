@@ -1,0 +1,43 @@
+SWI BUILD 5.1 UPGRADE REQUIREMENTS
+
+A. SOURCE IDENTITY
+- Original source recovery must be established by provenance.
+- Reconstructed source must remain separately identified.
+- No silent substitution.
+
+B. TRUSTED SOURCE
+- HEADER -> SOURCE -> PROVENANCE -> VERSION -> STATUS -> SCOPE
+  -> JURISDICTION -> EVIDENCE -> BOUNDARY -> CLAIM -> DECISION.
+- Missing, unknown, contradictory or unverifiable mandatory data halts.
+- Structural GREEN is not trust, admission or authorization.
+
+C. AUTHORITY
+- DATA != EVIDENCE != ADMISSION != AUTHORIZATION != ACTION.
+- MATCH != PERMIT != EXECUTE.
+- STANDARD != LAW.
+- LAW != POLICY.
+- POLICY != HUMAN_AUTHORITY.
+- SOURCE != AUTHORIZATION.
+- OBSERVATION != AUTHORITY.
+- SIGNATURE != AUTHORITY.
+- API != AUTHORIZATION.
+- VPN != AUTHORIZATION.
+
+D. RECOVERY
+- Preserve original and failed evidence.
+- Recovery produces a separate candidate.
+- Recovery never silently restores authorization.
+
+E. VALIDATION
+- Reproducible dependencies and test environments.
+- V1 and V2 validation.
+- Cross-version evidence transfer.
+- Adversarial tests.
+- CI evidence.
+- Independent review.
+
+F. RELEASE
+- Exact release identity and hashes.
+- All mandatory gates pass.
+- Human sealing decision separately recorded.
+- Production authorization remains a separate decision.

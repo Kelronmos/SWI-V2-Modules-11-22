@@ -1,0 +1,60 @@
+
+REPOSITORY=SWI-V1-Module-1-10
+PATH=/data/data/com.termux/files/home/swi-repos/SWI-V1-Module-1-10
+BRANCH=main
+HEAD=533eab682280b6d72d39021253def18b05fe34f5
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/SWI-V1-Module-1-10.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/SWI-V1-Module-1-10.git (push)
+
+REPOSITORY=SWI-V2-Modules-11-22
+PATH=/data/data/com.termux/files/home/swi-repos/SWI-V2-Modules-11-22
+BRANCH=swi-evidence/trusted-source-spine-examination-20261230
+HEAD=9473dda078d38449fa349111b53de87270a5d8f3
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/SWI-V2-Modules-11-22.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/SWI-V2-Modules-11-22.git (push)
+
+REPOSITORY=SWI-Node-Access-Boundary
+PATH=/data/data/com.termux/files/home/swi-repos/SWI-Node-Access-Boundary
+BRANCH=main
+HEAD=78ba93e62103a2d4f083c18374d79474104051fc
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/SWI-Node-Access-Boundary.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/SWI-Node-Access-Boundary.git (push)
+
+REPOSITORY=swi-firefly-memory
+PATH=/data/data/com.termux/files/home/swi-repos/swi-firefly-memory
+BRANCH=main
+HEAD=d551c90c612e27399025e059dd0ccdc6a2e5c52c
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/swi-firefly-memory.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/swi-firefly-memory.git (push)
+
+REPOSITORY=structured-workflow-intelligence-rust
+PATH=/data/data/com.termux/files/home/swi-repos/structured-workflow-intelligence-rust
+BRANCH=main
+HEAD=df6d01bad4208b966a3da006d2da4d5fc585646c
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/structured-workflow-intelligence-rust.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/structured-workflow-intelligence-rust.git (push)
+
+REPOSITORY=SWI_V103_API_Foundation
+PATH=/data/data/com.termux/files/home/swi-repos/SWI_V103_API_Foundation
+BRANCH=main
+HEAD=40770c53a6244bb240563d25564d40ebd9417cc4
+WORKTREE_STATUS:
+WORKTREE_CLEAN=YES
+REMOTE_CONFIGURATION:
+origin	https://github.com/Kelronmos/SWI_V103_API_Foundation.git (fetch) [blob:none]
+origin	https://github.com/Kelronmos/SWI_V103_API_Foundation.git (push)

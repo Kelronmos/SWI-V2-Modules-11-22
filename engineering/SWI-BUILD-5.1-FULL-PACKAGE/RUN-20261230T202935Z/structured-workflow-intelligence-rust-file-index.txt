@@ -1,0 +1,11 @@
+.gitignore
+Cargo.toml
+LICENSE
+Makefile
+README.md
+docker-compose.yml
+src/knowledge.rs
+src/lib.rs
+src/monitoring.rs
+src/policy.rs
+swi-rust-monorepo.zip
